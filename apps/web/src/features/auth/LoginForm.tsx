@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
-import { useAuthStore } from '@petcare/core';
+import { useAuth, useAuthActions } from '@petcare/core';
 
 export const LoginForm = () => {
     const [email, setEmail] = useState('test@test.com');
     const [password, setPassword] = useState('123123');
 
-    const { user, isLoading, error, login, logout, clearError } = useAuthStore();
+    const { user, isLoading, error } = useAuth();
+    const { login, logout, clearError } = useAuthActions();
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.SubmitEvent) => {
         e.preventDefault();
         await login(email, password);
     };
@@ -22,7 +23,6 @@ export const LoginForm = () => {
         );
     }
 
-    // Иначе — форму авторизации
     return (
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', width: 300, gap: 10 }}>
             <h2>Вход в PetCare</h2>
@@ -35,14 +35,14 @@ export const LoginForm = () => {
 
             <input
                 type="email"
-                placeholder="Email (test@test.com)"
+                placeholder="Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isLoading}
             />
             <input
                 type="password"
-                placeholder="Пароль (123123)"
+                placeholder="Пароль"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={isLoading}
