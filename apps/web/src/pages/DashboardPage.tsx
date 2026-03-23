@@ -1,7 +1,8 @@
 import { useAuthStore } from '@petcare/core';
 
 export const DashboardPage = () => {
-    const { user, logout } = useAuthStore();
+    const user = useAuthStore((state) => state.user);
+    const { logout } = useAuthStore((state) => state.actions);
 
     return (
         <div style={{ padding: '50px' }}>
