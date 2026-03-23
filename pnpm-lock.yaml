@@ -20,6 +20,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@nozbe/watermelondb':
+        specifier: ^0.28.0
+        version: 0.28.0
       '@petcare/core':
         specifier: workspace:*
         version: link:../../packages/core

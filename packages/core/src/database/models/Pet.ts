@@ -13,10 +13,10 @@ export class Pet extends Model {
   @text('color') color?: string;
   @text('microchip_number') microchipNumber?: string;
   @text('allergies') allergies?: string; // Противопоказания
-  
+
   // ID хозяина не должно меняться после создания карточки питомца
   @nochange @field('owner_id') ownerId!: string;
-  
+
   @date('birth_date') birthDate?: Date;
 
   // WatermelonDB автоматически управляет этими полями
