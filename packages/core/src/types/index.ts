@@ -27,3 +27,22 @@ export interface MedicalRecord {
   diagnosis: string;
   date: Date;
 }
+
+export interface BreedImage {
+  id: string;
+  width: number;
+  height: number;
+  url: string;
+}
+
+export interface Breed {
+  id: string | number;
+  name: string;
+  temperament?: string;
+  origin?: string;
+  life_span?: string;
+  description?: string;
+  image?: BreedImage;
+  reference_image_id?: string;
+}
+

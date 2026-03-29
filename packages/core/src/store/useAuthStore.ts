@@ -9,7 +9,7 @@ export interface AuthState {
     error: string | null;
 
     actions: {
-        login: (email: string, pass: string) => Promise<void>;
+        login: (phone: string, code: string) => Promise<void>;
         logout: () => void;
         clearError: () => void;
     };
@@ -23,10 +23,10 @@ export const useAuthStore = create<AuthState>()(
             error: null,
 
             actions: {
-                login: async (email, pass) => {
+                login: async (phone, code) => {
                     set({ isLoading: true, error: null });
                     try {
-                        const user = await loginApi(email, pass);
+                        const user = await loginApi(phone, code);
                         set({ user, isLoading: false });
                     } catch (err: unknown) {
                         const errorMessage = err instanceof Error ? err.message : 'Неизвестная ошибка';

@@ -71,8 +71,7 @@ export function LoginPage() {
         if (code.length === 4) {
             setIsLoading(true);
             try {
-                // The mock API requires EXACTLY 'test@test.com' and '123123'
-                await login('test@test.com', '123123'); 
+                await login(phone, code); 
             } catch (err) {
                 setIsLoading(false);
             }
